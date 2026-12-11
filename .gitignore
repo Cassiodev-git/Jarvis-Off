@@ -1,25 +1,14 @@
-# Dependências
-node_modules/
-
-# Builds e compilação
-dist/
-*.tsbuildinfo
-
-# Variáveis de ambiente e segredos locais
+cat << 'EOF' > .gitignore
+.venv/
+__pycache__/
+*.pyc
 .env
-.env.local
-
-# Banco de dados local do SQLite
-*.sqlite
-*.sqlite-journal
-*.db
-
-# Logs do sistema
-*.log
-npm-debug.log*
-#pastas
-tmp/
-
-# Perfil e arquivos temporários do Jarvis
-.jarvis-browser-profile/
-temp/
+config/settings.yaml
+EOF
+# Eve_01
+Eve_01/.venv/
+Eve_01/__pycache__/
+Eve_01/**/*.pyc
+Eve_01/.env
+Eve_01/config/settings.yaml
+Eve_01/data/

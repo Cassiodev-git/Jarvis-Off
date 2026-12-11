@@ -405,9 +405,19 @@ export class JarvisCore {
 
     private formatNews(query: string, items: NewsItem[]): string {
         const headlines = items.slice(0, 5).map((item, index) =>
-            `${index + 1}. ${item.title} (${item.source})`
+            `${index + 1}. ${item.title} (${item.source}${item.publishedAt ? `, ${this.formatPublishedAt(item.publishedAt)}` : ''})`
         );
         return `Notícias sobre ${query}: ${headlines.join('; ')}`;
+    }
+
+    private formatPublishedAt(value: string): string {
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return value;
+        return date.toLocaleString('pt-BR', {
+            dateStyle: 'short',
+            timeStyle: 'short',
+            timeZone: 'America/Recife',
+        });
     }
 
     private async handleBrowserIntent(

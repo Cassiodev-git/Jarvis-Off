@@ -110,10 +110,15 @@ export class IntentManager {
             intent: 'SEARCH_NEWS',
             priority: 85,
             patterns: [
-                /^(?:jarvis,?\s*)?(?:busque|buscar|pesquise|pesquisar|procure|procurar|liste|listar|mostre|mostrar)\s+(?:as?\s+)?not[ií]cias?\s+(?:sobre|de|do|da|em)\s+(.+)$/i,
-                /^(?:jarvis,?\s*)?not[ií]cias?\s+(?:sobre|de|do|da|em)\s+(.+)$/i,
+                /^(?:jarvis,?\s*)?(?:busque|buscar|pesquise|pesquisar|procure|procurar|liste|listar|mostre|mostrar)\s+(?:as?\s+)?not[ií]cias?\s+(?:(?:mais\s+)?recentes?|últimas?|ultimas?|atualizadas?)?\s*(?:sobre|de|do|da|em)\s+(.+)$/i,
+                /^(?:jarvis,?\s*)?(?:quais\s+(?:são|sao)\s+)?(?:as?\s+)?not[ií]cias?\s+(?:(?:mais\s+)?recentes?|últimas?|ultimas?|atualizadas?)?\s*(?:sobre|de|do|da|em)\s+(.+)$/i,
+                /^(?:jarvis,?\s*)?(?:quais\s+(?:são|sao)\s+)?(?:as?\s+)?(?:(?:mais\s+)?recentes?|últimas?|ultimas?|atualizadas?)\s+not[ií]cias?\s+(?:sobre|de|do|da|em)\s+(.+)$/i,
+                /^(?:jarvis,?\s*)?me\s+atualize\s+(?:sobre|das?)?\s*(?:as?\s+)?not[ií]cias?\s+(?:mais\s+)?(?:recentes?|últimas?|ultimas?|atualizadas?)?\s*(?:sobre|de|do|da|em)?\s*(.+)$/i,
             ],
-            extractPayload: (match) => ({ query: match[1].trim() }),
+            extractPayload: (match, text) => ({
+                query: match[1].trim(),
+                latest: /(?:mais\s+recentes?|últimas?|ultimas?|atualizadas?|me\s+atualize)/i.test(text),
+            }),
         },
         {
             intent: 'BROWSER_OPEN',

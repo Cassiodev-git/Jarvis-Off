@@ -89,6 +89,30 @@ test('detecta busca de notícias por tema', async () => {
     const result = await manager.analyze('Jarvis, pesquise notícias sobre inteligência artificial');
     assert.equal(result.intent, 'SEARCH_NEWS');
     assert.equal(result.payload?.query, 'inteligência artificial');
+    assert.equal(result.payload?.latest, false);
+});
+
+test('detecta pedidos explícitos por notícias recentes e preserva o tema', async () => {
+    const manager = new IntentManager(undefined, logger);
+    const prompts = [
+        'pesquise as notícias mais recentes sobre inteligência artificial',
+        'quais são as últimas notícias de tecnologia',
+        'busque notícias atualizadas sobre economia',
+        'me atualize sobre as notícias recentes de futebol',
+    ];
+    const expectedQueries = [
+        'inteligência artificial',
+        'tecnologia',
+        'economia',
+        'futebol',
+    ];
+
+    for (const [index, prompt] of prompts.entries()) {
+        const result = await manager.analyze(prompt);
+        assert.equal(result.intent, 'SEARCH_NEWS');
+        assert.equal(result.payload?.query, expectedQueries[index]);
+        assert.equal(result.payload?.latest, true);
+    }
 });
 
 test('detecta comandos de automação do navegador', async () => {
